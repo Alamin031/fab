@@ -5,11 +5,13 @@ import Link from 'next/link';
 import { Menu, X, Search, ShoppingBag, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
+import { useCart } from '@/contexts/CartContext';
 import { siteConfig } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { state } = useCart();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -49,12 +51,16 @@ export function Header() {
           <Button variant="ghost" size="sm">
             <User className="h-4 w-4" />
           </Button>
-          <Button variant="ghost" size="sm" className="relative">
-            <ShoppingBag className="h-4 w-4" />
-            <span className="absolute -top-1 -right-1 h-4 w-4 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center">
-              0
-            </span>
-          </Button>
+          <Link href="/cart">
+            <Button variant="ghost" size="sm" className="relative">
+              <ShoppingBag className="h-4 w-4" />
+              {state.itemCount > 0 && (
+                <span className="absolute -top-1 -right-1 h-4 w-4 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center">
+                  {state.itemCount}
+                </span>
+              )}
+            </Button>
+          </Link>
 
           {/* Mobile Menu Button */}
           <Button
