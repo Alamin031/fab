@@ -55,18 +55,26 @@ export function AddToCartModal({ product, isOpen, onClose }: AddToCartModalProps
   }, [isOpen, mounted, onClose]);
 
   const handleAddToCart = () => {
-    if (!selectedSize) {
-      alert('Please select a size');
-      return;
+    try {
+      if (!selectedSize) {
+        alert('Please select a size');
+        return;
+      }
+      addItem(product, quantity, selectedSize);
+      onClose();
+    } catch (error) {
+      console.error('Error adding to cart:', error);
     }
-    addItem(product, quantity, selectedSize);
-    onClose();
   };
 
   const handleCancel = () => {
-    setSelectedSize('');
-    setQuantity(1);
-    onClose();
+    try {
+      setSelectedSize('');
+      setQuantity(1);
+      onClose();
+    } catch (error) {
+      console.error('Error closing modal:', error);
+    }
   };
 
   if (!isOpen || !mounted) return null;
