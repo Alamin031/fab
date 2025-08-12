@@ -8,9 +8,10 @@ import { formatPrice } from '@/lib/utils';
 
 interface ProductCardProps {
   product: Product;
+  redirectToShop?: boolean; // New prop to control redirect behavior
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, redirectToShop = false }: ProductCardProps) {
   const primaryImage = product.images[0];
   const hasDiscount = product.compareAtPrice && product.compareAtPrice > product.price;
   const discountPercentage = hasDiscount 
@@ -21,7 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <div className="group relative bg-white rounded-xl border border-border shadow-soft hover:shadow-medium transition-all duration-300 card-hover overflow-hidden">
       {/* Image Container */}
       <div className="relative aspect-[4/5] overflow-hidden bg-neutral-50">
-        <Link href={`/products/${product.slug}`}>
+        <Link href={redirectToShop ? `/shop?search=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.category)}` : `/product/${product.slug}`}>
           <Image
             src={primaryImage.url}
             alt={primaryImage.alt}
@@ -75,8 +76,8 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="p-4 space-y-2">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <Link 
-              href={`/products/${product.slug}`}
+            <Link
+              href={redirectToShop ? `/shop?search=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.category)}` : `/product/${product.slug}`}
               className="block"
             >
               <h3 className="font-medium text-sm leading-tight text-foreground hover:text-primary transition-colors line-clamp-2">
