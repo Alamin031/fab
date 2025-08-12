@@ -67,7 +67,7 @@ export function NewArrivals() {
               className="group"
             >
               <div className="bg-white rounded-lg overflow-hidden shadow-soft hover:shadow-medium transition-all duration-300 card-hover">
-                <ProductCard product={product} />
+                <ProductCard product={product} redirectToShop={true} />
               </div>
             </motion.div>
           ))}
