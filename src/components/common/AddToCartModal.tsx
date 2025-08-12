@@ -1,0 +1,165 @@
+'use client';
+
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, Minus, Plus } from 'lucide-react';
+import Image from 'next/image';
+import { Button } from '@/components/ui/Button';
+import { useCart } from '@/contexts/CartContext';
+import { Product } from '@/types';
+import { formatPrice } from '@/lib/utils';
+
+interface AddToCartModalProps {
+  product: Product;
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const sizes = ['M', 'L', 'XL', 'XXL'];
+
+export function AddToCartModal({ product, isOpen, onClose }: AddToCartModalProps) {
+  const [selectedSize, setSelectedSize] = useState('');
+  const [quantity, setQuantity] = useState(1);
+  const { addItem } = useCart();
+
+  const handleAddToCart = () => {
+    if (!selectedSize) {
+      alert('Please select a size');
+      return;
+    }
+    addItem(product, quantity, selectedSize);
+    onClose();
+  };
+
+  const handleCancel = () => {
+    setSelectedSize('');
+    setQuantity(1);
+    onClose();
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <AnimatePresence>
+      <div className="fixed inset-0 z-50 flex items-center justify-center">
+        {/* Backdrop */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="absolute inset-0 bg-black/50"
+          onClick={onClose}
+        />
+        
+        {/* Modal */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          className="relative bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-6"
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold">Price Details</h2>
+            <button
+              onClick={onClose}
+              className="text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Product Info */}
+          <div className="mb-6">
+            <h3 className="font-medium text-gray-900 mb-1">
+              {product.name}
+            </h3>
+            <p className="text-sm text-gray-600 mb-3">- Signature</p>
+            
+            {/* Product Image */}
+            <div className="w-24 h-24 mx-auto mb-4 bg-gray-100 rounded-lg overflow-hidden">
+              <Image
+                src={product.images[0].url}
+                alt={product.images[0].alt}
+                width={96}
+                height={96}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Size Selection */}
+          <div className="mb-6">
+            <h4 className="font-medium text-gray-900 mb-3 text-center">Choose Size</h4>
+            <div className="flex justify-center gap-3">
+              {sizes.map((size) => (
+                <button
+                  key={size}
+                  onClick={() => setSelectedSize(size)}
+                  className={`px-4 py-2 border rounded-lg transition-colors ${
+                    selectedSize === size
+                      ? 'border-blue-500 bg-blue-50 text-blue-600'
+                      : 'border-gray-300 hover:border-gray-400'
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Quantity Selection */}
+          <div className="mb-6">
+            <h4 className="font-medium text-gray-900 mb-3 text-center">Quantity</h4>
+            <div className="flex items-center justify-center gap-3">
+              <button
+                onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                className="p-1 border border-gray-300 rounded hover:bg-gray-50"
+              >
+                <Minus className="h-4 w-4" />
+              </button>
+              <span className="w-12 text-center font-medium">{quantity}</span>
+              <button
+                onClick={() => setQuantity(quantity + 1)}
+                className="p-1 border border-gray-300 rounded hover:bg-gray-50"
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Price */}
+          <div className="mb-6 text-center">
+            <div className="flex items-center justify-center gap-2">
+              {product.compareAtPrice && (
+                <span className="text-red-500 line-through text-lg">
+                  ৳{product.compareAtPrice.toFixed(0)}
+                </span>
+              )}
+              <span className="text-2xl font-bold text-gray-900">
+                ৳{product.price.toFixed(0)}
+              </span>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex gap-3">
+            <Button
+              variant="outline"
+              onClick={handleCancel}
+              className="flex-1"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleAddToCart}
+              className="flex-1 bg-green-500 hover:bg-green-600 text-white"
+            >
+              Add to Cart
+            </Button>
+          </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>
+  );
+}
