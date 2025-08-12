@@ -29,6 +29,10 @@ export function AddToCartModal({ product, isOpen, onClose }: AddToCartModalProps
     return () => setMounted(false);
   }, []);
 
+  useEffect(() => {
+    console.log('Modal state changed:', { isOpen, product: product.name });
+  }, [isOpen, product.name]);
+
   const handleAddToCart = () => {
     if (!selectedSize) {
       alert('Please select a size');
