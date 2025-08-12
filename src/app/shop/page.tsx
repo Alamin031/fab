@@ -102,111 +102,106 @@ export default function ShopPage() {
               </Button>
             </div>
 
-            <AnimatePresence>
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ 
-                  height: showFilters || window.innerWidth >= 1024 ? 'auto' : 0,
-                  opacity: showFilters || window.innerWidth >= 1024 ? 1 : 0
-                }}
-                exit={{ height: 0, opacity: 0 }}
-                className="bg-white rounded-xl border border-border p-6 space-y-6 overflow-hidden"
-              >
-                {/* Search */}
-                <div>
-                  <label className="block text-sm font-medium mb-2">Search</label>
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <input
-                      type="text"
-                      placeholder="Search products..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
-                    />
-                  </div>
+            {/* Filters - Always visible on desktop, toggleable on mobile */}
+            <div className={cn(
+              "bg-white rounded-xl border border-border p-6 space-y-6",
+              "lg:block", // Always show on desktop
+              showFilters ? "block" : "hidden" // Toggle on mobile
+            )}>
+              {/* Search */}
+              <div>
+                <label className="block text-sm font-medium mb-2">Search</label>
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
+                  />
                 </div>
+              </div>
 
-                {/* Categories */}
-                <div>
-                  <label className="block text-sm font-medium mb-3">Categories</label>
-                  <div className="space-y-2">
+              {/* Categories */}
+              <div>
+                <label className="block text-sm font-medium mb-3">Categories</label>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setSelectedCategory('')}
+                    className={cn(
+                      "block w-full text-left px-3 py-2 rounded-lg text-sm transition-colors",
+                      !selectedCategory ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                    )}
+                  >
+                    All Categories
+                  </button>
+                  {categories.map((category) => (
                     <button
-                      onClick={() => setSelectedCategory('')}
+                      key={category.id}
+                      onClick={() => setSelectedCategory(category.name)}
                       className={cn(
-                        "block w-full text-left px-3 py-2 rounded-lg text-sm transition-colors",
-                        !selectedCategory ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                        "flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-sm transition-colors",
+                        selectedCategory === category.name ? "bg-primary text-primary-foreground" : "hover:bg-accent"
                       )}
                     >
-                      All Categories
+                      {category.name}
+                      <span className="text-xs opacity-70">({category.productCount})</span>
                     </button>
-                    {categories.map((category) => (
-                      <button
-                        key={category.id}
-                        onClick={() => setSelectedCategory(category.name)}
+                  ))}
+                </div>
+              </div>
+
+              {/* Price Range */}
+              <div>
+                <label className="block text-sm font-medium mb-3">Price Range</label>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      placeholder="Min"
+                      value={priceRange.min}
+                      onChange={(e) => setPriceRange(prev => ({ ...prev, min: Number(e.target.value) }))}
+                      className="flex-1 px-3 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
+                    />
+                    <span className="text-muted-foreground">to</span>
+                    <input
+                      type="number"
+                      placeholder="Max"
+                      value={priceRange.max}
+                      onChange={(e) => setPriceRange(prev => ({ ...prev, max: Number(e.target.value) }))}
+                      className="flex-1 px-3 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    {[
+                      { label: '$0-$25', min: 0, max: 25 },
+                      { label: '$25-$50', min: 25, max: 50 },
+                      { label: '$50-$100', min: 50, max: 100 },
+                      { label: '$100+', min: 100, max: 200 },
+                    ].map((range) => (
+                      <Button
+                        key={range.label}
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setPriceRange({ min: range.min, max: range.max })}
                         className={cn(
-                          "flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-sm transition-colors",
-                          selectedCategory === category.name ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                          "text-xs",
+                          priceRange.min === range.min && priceRange.max === range.max && "bg-primary text-primary-foreground"
                         )}
                       >
-                        {category.name}
-                        <span className="text-xs opacity-70">({category.productCount})</span>
-                      </button>
+                        {range.label}
+                      </Button>
                     ))}
                   </div>
                 </div>
+              </div>
 
-                {/* Price Range */}
-                <div>
-                  <label className="block text-sm font-medium mb-3">Price Range</label>
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="number"
-                        placeholder="Min"
-                        value={priceRange.min}
-                        onChange={(e) => setPriceRange(prev => ({ ...prev, min: Number(e.target.value) }))}
-                        className="flex-1 px-3 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
-                      />
-                      <span className="text-muted-foreground">to</span>
-                      <input
-                        type="number"
-                        placeholder="Max"
-                        value={priceRange.max}
-                        onChange={(e) => setPriceRange(prev => ({ ...prev, max: Number(e.target.value) }))}
-                        className="flex-1 px-3 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
-                      />
-                    </div>
-                    <div className="flex gap-2">
-                      {[
-                        { label: '$0-$25', min: 0, max: 25 },
-                        { label: '$25-$50', min: 25, max: 50 },
-                        { label: '$50-$100', min: 50, max: 100 },
-                        { label: '$100+', min: 100, max: 200 },
-                      ].map((range) => (
-                        <Button
-                          key={range.label}
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setPriceRange({ min: range.min, max: range.max })}
-                          className={cn(
-                            "text-xs",
-                            priceRange.min === range.min && priceRange.max === range.max && "bg-primary text-primary-foreground"
-                          )}
-                        >
-                          {range.label}
-                        </Button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Clear Filters */}
-                <Button variant="outline" onClick={clearFilters} className="w-full">
-                  Clear All Filters
-                </Button>
-              </motion.div>
-            </AnimatePresence>
+              {/* Clear Filters */}
+              <Button variant="outline" onClick={clearFilters} className="w-full">
+                Clear All Filters
+              </Button>
+            </div>
           </div>
 
           {/* Main Content */}
