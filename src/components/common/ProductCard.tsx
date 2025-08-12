@@ -59,7 +59,11 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
           <Button
             className="w-full bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg py-2 text-sm font-medium"
             disabled={!product.inStock}
-            onClick={() => setIsModalOpen(true)}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setIsModalOpen(true);
+            }}
           >
             <ShoppingCart className="h-4 w-4 mr-2" />
             {product.inStock ? 'Add to Cart' : 'Out of Stock'}
