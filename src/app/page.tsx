@@ -1,6 +1,9 @@
-import { Hero } from "@/components/sections/Hero";
-import { ProductGrid } from "@/components/sections/ProductGrid";
-import { BlogSection } from "@/components/sections/BlogSection";
+import { FabriHero } from "@/components/sections/FabriHero";
+import { CategoryNav } from "@/components/sections/CategoryNav";
+import { PromoBanner } from "@/components/sections/PromoBanner";
+import { NewArrivals } from "@/components/sections/NewArrivals";
+import { FeaturedCollections } from "@/components/sections/FeaturedCollections";
+import { LifestyleSections } from "@/components/sections/LifestyleSections";
 import { generateStructuredData } from "@/lib/utils";
 import { siteConfig } from "@/lib/data";
 
@@ -20,9 +23,12 @@ export default function HomePage() {
           __html: JSON.stringify(structuredData),
         }}
       />
-      <Hero />
-      <ProductGrid />
-      <BlogSection />
+      <FabriHero />
+      <CategoryNav />
+      <PromoBanner />
+      <NewArrivals />
+      <FeaturedCollections />
+      <LifestyleSections />
     </>
   );
 }
