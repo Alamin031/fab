@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus } from 'lucide-react';
 import Image from 'next/image';
@@ -20,7 +21,13 @@ const sizes = ['M', 'L', 'XL', 'XXL'];
 export function AddToCartModal({ product, isOpen, onClose }: AddToCartModalProps) {
   const [selectedSize, setSelectedSize] = useState('');
   const [quantity, setQuantity] = useState(1);
+  const [mounted, setMounted] = useState(false);
   const { addItem } = useCart();
+
+  useEffect(() => {
+    setMounted(true);
+    return () => setMounted(false);
+  }, []);
 
   const handleAddToCart = () => {
     if (!selectedSize) {
@@ -37,9 +44,9 @@ export function AddToCartModal({ product, isOpen, onClose }: AddToCartModalProps
     onClose();
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
         {/* Backdrop */}
@@ -167,4 +174,6 @@ export function AddToCartModal({ product, isOpen, onClose }: AddToCartModalProps
       </div>
     </AnimatePresence>
   );
+
+  return createPortal(modalContent, document.body);
 }
