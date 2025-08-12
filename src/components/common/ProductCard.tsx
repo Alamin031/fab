@@ -62,6 +62,7 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
+              console.log('Add to Cart clicked for:', product.name);
               setIsModalOpen(true);
             }}
           >
