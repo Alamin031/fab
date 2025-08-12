@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ShoppingCart, Heart } from 'lucide-react';
 import { Product } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { AddToCartModal } from './AddToCartModal';
 import { formatPrice } from '@/lib/utils';
 
 interface ProductCardProps {
@@ -12,9 +14,10 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, redirectToShop = false }: ProductCardProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const primaryImage = product.images[0];
   const hasDiscount = product.compareAtPrice && product.compareAtPrice > product.price;
-  const discountPercentage = hasDiscount 
+  const discountPercentage = hasDiscount
     ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
     : 0;
 
@@ -62,9 +65,10 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
 
         {/* Quick Add Button */}
         <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-          <Button 
-            className="w-full" 
+          <Button
+            className="w-full"
             disabled={!product.inStock}
+            onClick={() => setIsModalOpen(true)}
           >
             <ShoppingCart className="h-4 w-4 mr-2" />
             {product.inStock ? 'Add to Cart' : 'Out of Stock'}
@@ -120,6 +124,13 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
           </div>
         )}
       </div>
+
+      {/* Add to Cart Modal */}
+      <AddToCartModal
+        product={product}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </div>
   );
 }
