@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, use } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -15,13 +15,14 @@ import { formatPrice, generateMetadata, generateStructuredData } from '@/lib/uti
 import { cn } from '@/lib/utils';
 
 interface ProductPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export default function ProductPage({ params }: ProductPageProps) {
-  const product = products.find(p => p.slug === params.slug);
+  const { slug } = use(params);
+  const product = products.find(p => p.slug === slug);
   
   if (!product) {
     notFound();
