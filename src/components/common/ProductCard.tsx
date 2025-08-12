@@ -6,6 +6,7 @@ import { Product } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { AddToCartModal } from './AddToCartModal';
+import { ErrorBoundary } from './ErrorBoundary';
 import { formatPrice } from '@/lib/utils';
 
 interface ProductCardProps {
@@ -109,11 +110,13 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
       </div>
 
       {/* Add to Cart Modal */}
-      <AddToCartModal
-        product={product}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      <ErrorBoundary>
+        <AddToCartModal
+          product={product}
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+        />
+      </ErrorBoundary>
     </div>
   );
 }
