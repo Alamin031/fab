@@ -26,12 +26,33 @@ export function AddToCartModal({ product, isOpen, onClose }: AddToCartModalProps
 
   useEffect(() => {
     setMounted(true);
-    return () => setMounted(false);
+
+    // Cleanup function to prevent memory leaks
+    return () => {
+      setMounted(false);
+      setSelectedSize('');
+      setQuantity(1);
+    };
   }, []);
 
   useEffect(() => {
-    console.log('Modal state changed:', { isOpen, product: product.name });
-  }, [isOpen, product.name]);
+    // Add escape key listener
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+
+    if (isOpen && mounted) {
+      document.addEventListener('keydown', handleEscape);
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen, mounted, onClose]);
 
   const handleAddToCart = () => {
     if (!selectedSize) {
