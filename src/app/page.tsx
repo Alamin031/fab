@@ -32,6 +32,7 @@ export default function HomePage() {
       <FeaturedCollections />
       <FeaturedProductShowcase />
       <LifestyleSections />
+      <CategorySections />
     </>
   );
 }
