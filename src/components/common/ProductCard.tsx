@@ -22,7 +22,7 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
     : 0;
 
   return (
-    <div className="group relative bg-white rounded-xl border border-border shadow-soft hover:shadow-medium transition-all duration-300 card-hover overflow-hidden">
+    <div className="group relative bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 overflow-hidden">
       {/* Image Container */}
       <div className="relative aspect-[4/5] overflow-hidden bg-neutral-50">
         <Link href={redirectToShop ? `/shop?search=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.category)}` : `/product/${product.slug}`}>
@@ -36,37 +36,28 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
         </Link>
         
         {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-2">
+        <div className="absolute top-2 left-2 flex flex-col gap-1">
           {hasDiscount && (
-            <Badge variant="destructive" className="text-xs">
+            <span className="bg-red-500 text-white text-xs px-2 py-1 rounded font-medium">
               -{discountPercentage}%
-            </Badge>
-          )}
-          {!product.inStock && (
-            <Badge variant="secondary" className="text-xs">
-              Out of Stock
-            </Badge>
+            </span>
           )}
           {product.featured && (
-            <Badge variant="default" className="text-xs">
+            <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded font-medium">
               Featured
-            </Badge>
+            </span>
           )}
         </div>
 
         {/* Wishlist Button */}
-        <Button
-          variant="ghost"
-          size="sm"
-          className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/80 backdrop-blur-sm hover:bg-white"
-        >
-          <Heart className="h-4 w-4" />
-        </Button>
+        <button className="absolute top-2 right-2 w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white shadow-sm">
+          <Heart className="h-4 w-4 text-gray-600" />
+        </button>
 
         {/* Quick Add Button */}
-        <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+        <div className="absolute inset-x-2 bottom-2 opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
           <Button
-            className="w-full"
+            className="w-full bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg py-2 text-sm font-medium"
             disabled={!product.inStock}
             onClick={() => setIsModalOpen(true)}
           >
@@ -77,50 +68,38 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
       </div>
 
       {/* Content */}
-      <div className="p-4 space-y-2">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <Link
-              href={redirectToShop ? `/shop?search=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.category)}` : `/product/${product.slug}`}
-              className="block"
-            >
-              <h3 className="font-medium text-sm leading-tight text-foreground hover:text-primary transition-colors line-clamp-2">
-                {product.name}
-              </h3>
-            </Link>
-            <p className="text-xs text-muted-foreground mt-1">
-              {product.category}
-            </p>
-          </div>
-        </div>
+      <div className="p-3 space-y-2">
+        <Link
+          href={redirectToShop ? `/shop?search=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.category)}` : `/product/${product.slug}`}
+          className="block"
+        >
+          <h3 className="font-medium text-sm text-gray-900 hover:text-blue-600 transition-colors line-clamp-2 mb-1">
+            {product.name}
+          </h3>
+        </Link>
 
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-foreground">
-            {formatPrice(product.price)}
+        <div className="flex items-center gap-2 mb-2">
+          <span className="font-bold text-lg text-gray-900">
+            ${product.price.toFixed(2)}
           </span>
           {hasDiscount && (
-            <span className="text-sm text-muted-foreground line-through">
-              {formatPrice(product.compareAtPrice)}
+            <span className="text-sm text-gray-500 line-through">
+              ${product.compareAtPrice?.toFixed(2)}
             </span>
           )}
         </div>
 
         {/* Tags */}
         {product.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 pt-1">
+          <div className="flex flex-wrap gap-1">
             {product.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="inline-block text-xs px-2 py-1 bg-neutral-100 text-neutral-600 rounded-full"
+                className="inline-block text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full"
               >
                 {tag}
               </span>
             ))}
-            {product.tags.length > 3 && (
-              <span className="text-xs text-muted-foreground">
-                +{product.tags.length - 3} more
-              </span>
-            )}
           </div>
         )}
       </div>
