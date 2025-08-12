@@ -55,9 +55,9 @@ export function ProductCard({ product, redirectToShop = false }: ProductCardProp
         </button>
 
         {/* Quick Add Button */}
-        <div className="absolute inset-x-2 bottom-2 opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+        <div className="absolute inset-x-2 bottom-2 opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 z-10">
           <Button
-            className="w-full bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg py-2 text-sm font-medium"
+            className="w-full bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg py-2 text-sm font-medium relative z-20 pointer-events-auto"
             disabled={!product.inStock}
             onClick={(e) => {
               e.preventDefault();
