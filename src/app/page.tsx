@@ -1,6 +1,4 @@
 import { FabriHero } from "@/components/sections/FabriHero";
-import { CategoryNav } from "@/components/sections/CategoryNav";
-import { PromoBanner } from "@/components/sections/PromoBanner";
 import { NewArrivals } from "@/components/sections/NewArrivals";
 import { FeaturedCollections } from "@/components/sections/FeaturedCollections";
 import { FeaturedProductShowcase } from "@/components/sections/FeaturedProductShowcase";
@@ -11,10 +9,10 @@ import { siteConfig } from "@/lib/data";
 
 export default function HomePage() {
   const structuredData = generateStructuredData({
-    type: 'Organization',
+    type: "Organization",
     name: siteConfig.name,
     description: siteConfig.description,
-    url: '/',
+    url: "/",
   });
 
   return (
@@ -26,8 +24,6 @@ export default function HomePage() {
         }}
       />
       <FabriHero />
-      <CategoryNav />
-      <PromoBanner />
       <NewArrivals />
       <FeaturedCollections />
       <FeaturedProductShowcase />
